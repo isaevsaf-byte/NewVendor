@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vendor Intake — Indirects (New Vendor Request)</title>
+<style>
+  :root{
+    --bg:#f6f8fb; --panel:#ffffff; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0;
+    --brand:#0f172a; --ok:#059669; --warn:#f59e0b; --bad:#dc2626; --chip:#f1f5f9;
+    --shadow:0 8px 24px rgba(2,8,23,.06);
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial}
+  header{position:sticky;top:0;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:30}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .logo{width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700}
+  .wrap{max-width:1200px;margin:0 auto;padding:20px}
+  .grid{display:grid;gap:20px}
+  .g2{grid-template-columns:1fr}
+  @media(min-width:980px){.g2{grid-template-columns:520px 1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .pane{padding:18px}
+  .muted{color:var(--muted)}
+  .title{font-size:18px;margin:0 0 10px}
+  label{display:block}
+  .lbl{font-size:12px;color:var(--muted);margin-bottom:6px}
+  input,textarea,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;outline:none;background:#fff}
+  textarea{min-height:120px;resize:vertical}
+  input:focus,textarea:focus,select:focus{box-shadow:0 0 0 4px #e2e8f0}
+  .inline{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#fff}
+  .btn{padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer}
+  .btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .btn.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+  .btn.warn{background:var(--warn);color:#fff;border-color:var(--warn)}
+  .btn.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{background:var(--chip);border:1px solid var(--line);padding:4px 8px;border-radius:999px;font-size:12px;color:var(--muted)}
+  .chip.ok{border-color:#bbf7d0;background:#ecfdf5;color:#065f46}
+  .chip.warn{border-color:#fde68a;background:#fffbeb;color:#92400e}
+  .chip.bad{border-color:#fecaca;background:#fff1f2;color:#991b1b}
+  .conf{height:8px;border-radius:6px;background:#e5e7eb;overflow:hidden}
+  .conf > b{display:block;height:100%;background:var(--ok)}
+  .list{display:grid;gap:10px}
+  .vendor{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff}
+  .vendor .name{font-weight:600}
+  .toast{position:fixed;top:74px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:12px;box-shadow:var(--shadow);z-index:50}
+  details{border:1px dashed var(--line);border-radius:12px;padding:12px}
+  summary{cursor:pointer}
+  .section-title{margin:4px 0 8px;font-weight:700}
+  .divider{height:1px;background:var(--line);margin:10px 0}
+  .decision{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px dashed var(--line);border-radius:12px;padding:10px;background:#fcfcfe}
+  .just{display:none;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <div class="brand">
+      <div class="logo">VI</div>
+      <div><strong>Vendor Intake — Indirects</strong> · New Vendor Request</div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap grid g2">
+  <!-- Left: Form -->
+  <section class="card pane">
+    <h3 class="title">Request</h3>
+
+    <div class="inline">
+      <div class="pill"><small class="muted">Company Code</small> <strong id="companyCode">—</strong></div>
+      <div class="pill"><small class="muted">Country</small>
+        <select id="country">
+          <option value="UK">UK</option><option value="FR">FR</option><option value="DE">DE</option>
+          <option value="ES">ES</option><option value="IT">IT</option><option value="NL">NL</option>
+        </select>
+      </div>
+      <div class="pill"><small class="muted">Est. Annual Spend</small>
+        <input id="estSpend" type="number" min="0" step="1000" placeholder="£">
+      </div>
+    </div>
+
+    <div style="margin-top:12px"></div>
+    <label>
+      <div class="lbl">Company name</div>
+      <input id="companyName" placeholder="e.g., Digital Velocity Ltd">
+    </label>
+    <label style="margin-top:10px">
+      <div class="lbl">What are you purchasing / what does the company provide? (free text)</div>
+      <textarea id="desc" placeholder="e.g., Always-on Meta/Google ads management and reporting for UK market"></textarea>
+    </label>
+
+    <div class="inline" style="margin-top:12px">
+      <button class="btn primary" id="btnCheck">AI Check & Suggest</button>
+      <button class="btn" id="btnReset">Reset</button>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="decision">
+      <div>
+        <div class="muted">Decision</div>
+        <div id="decisionText" style="font-weight:700">—</div>
+      </div>
+      <button class="btn" id="btnProceed" disabled>Proceed</button>
+    </div>
+    <div class="just" id="justBlock">
+      <label>
+        <div class="lbl">Exception justification (required to override PSL/duplicate)</div>
+        <textarea id="justText" placeholder="Explain why a new vendor is required despite PSL/duplicate..."></textarea>
+      </label>
+    </div>
+  </section>
+
+  <!-- Right: Results -->
+  <section class="card pane">
+    <h3 class="title">AI Result</h3>
+
+    <div class="inline" style="justify-content:space-between">
+      <div>
+        <div class="muted">Suggested taxonomy</div>
+        <div id="taxo" style="font-weight:700;font-size:18px">—</div>
+      </div>
+      <div style="width:170px">
+        <div class="muted">Confidence</div>
+        <div class="conf"><b id="confBar" style="width:0%"></b></div>
+        <div class="muted" id="confTxt" style="margin-top:4px">0%</div>
+      </div>
+    </div>
+
+    <div style="margin-top:10px">
+      <div class="muted">Top-3 options</div>
+      <div id="top3" class="chips"><span class="chip">—</span></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div>
+      <div class="section-title">PSL / Vendor Pool</div>
+      <div id="pslList" class="list muted">Run AI Check to see if PSL exists…</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div>
+      <div class="section-title">Possible duplicates</div>
+      <div id="dupList" class="list muted">Run AI Check to see potential duplicates…</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div>
+      <div class="section-title">Policy flags</div>
+      <div id="flags" class="chips"></div>
+    </div>
+
+    <details style="margin-top:14px">
+      <summary>Presenter notes (60 sec)</summary>
+      <ol>
+        <li>Fill name + free text (+ country, spend) → <b>AI Check</b>.</li>
+        <li>See taxonomy+confidence, PSL, duplicates, flags, Company Code auto-set.</li>
+        <li>Decision auto-selected (Use PSL / Duplicate / Create / Review / Choose).</li>
+        <li><b>Proceed</b> changes behaviour; exceptions require justification.</li>
+      </ol>
+    </details>
+  </section>
+</div>
+
+<div id="toast" class="toast" style="display:none"></div>
+
+<script>
+/* ----------------- demo data & helpers ----------------- */
+const companyCodeMap = { UK:['GB01'], FR:['FR01'], DE:['DE01'], ES:['ES01'], IT:['IT01'], NL:['NL01'] };
+const controlledCats = new Set(['Marketing > Performance Media','Marketing > Creative Services','Marketing > Event Services','HR > Recruitment','IT > Software & Subscriptions','Facilities > Cleaning/Security']);
+const pslRegistry = {
+  'Marketing > Performance Media|UK': [{name:'MediaSprint EU', contract:'Frame 2025', contact:'media@acme.co'}],
+  'Marketing > Creative Services|UK': [{name:'BrightCreative Ltd', contract:'MSA 2025', contact:'studio@bright.co'}],
+  'Facilities > Cleaning/Security|FR': [{name:'EcoClean SAS', contract:'Tariff 2025', contact:'ops@ecoclean.fr'}],
+  'HR > Recruitment|UK': [{name:'TalentHive Ltd', contract:'PSL 2025', contact:'partners@talenthive.co'}],
+  'IT > Software & Subscriptions|NL': [{name:'CloudCore Solutions', contract:'EA 2025', contact:'am@cloudcore.nl'}]
+};
+const knownVendors = ['Digital Velocity Ltd','EcoClean SAS','InsightHub GmbH','TalentHive Ltd','CloudCore Solutions','BrightCreative Ltd','MediaSprint EU'];
+
+const money = v => new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0}).format(v||0);
+
+function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.style.display='block'; setTimeout(()=>el.style.display='none',1800); }
+function updateCompanyCode(){ const c = document.getElementById('country').value; const code = (companyCodeMap[c]||['—'])[0]; document.getElementById('companyCode').textContent = code; }
+
+function tokens(s){ return (s||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(Boolean); }
+function sim(a,b){ // simple Jaccard of token sets
+  const A=new Set(tokens(a)), B=new Set(tokens(b)); if(!A.size||!B.size) return 0;
+  let inter=0; A.forEach(t=>{ if(B.has(t)) inter++; });
+  return inter/(A.size+B.size-inter);
+}
+
+/* ----------------- classification (rule-based demo) ----------------- */
+function classify(text){
+  const T = (text||'').toLowerCase();
+  const opts = [];
+  function push(cat,score,why){ opts.push({cat,score,why}); }
+
+  // Performance Media (digital/paid)
+  if(/media|ads|google|meta|campaign|programmatic|performance|ppc|sem|seo|smm|paid social|paid search|digital marketing|media buying/.test(T))
+    push('Marketing > Performance Media',0.86,'Digital/paid media signals');
+
+  // Creative Services (generic marketing/branding/agency)
+  if(/creative|design|banner|video|content|copy|branding|brand|marcom|marketing agency|advertising|marketing services|agency/.test(T))
+    push('Marketing > Creative Services',0.82,'Creative/agency signals');
+
+  // Other categories
+  if(/research|insight|panel|survey|focus group/.test(T)) push('Marketing > Market Research',0.88,'Keyword: research/insight');
+  if(/event|booth|exhibition|venue|activation/.test(T)) push('Marketing > Event Services',0.78,'Keyword: event');
+  if(/software|license|licence|subscription|saas|cloud|hosting|aws|azure/.test(T)) push('IT > Software & Subscriptions',0.84,'Keyword: software/subscription');
+  if(/clean|janitor|hygiene|waste|pest|security/.test(T)) push('Facilities > Cleaning/Security',0.84,'Keyword: facilities');
+  if(/recruit|headhunt|staffing|talent/.test(T)) push('HR > Recruitment',0.82,'Keyword: recruitment');
+  if(/training|workshop|course|elearning/.test(T)) push('L&D > Training Services',0.80,'Keyword: training');
+  if(/audit|advisory|tax|assurance/.test(T)) push('Finance > Advisory',0.80,'Keyword: finance advisory');
+
+  // Soft fallback: if contains "marketing" but nothing else matched, assume Creative Services with lower confidence
+  if(!opts.length && /marketing/.test(T)) push('Marketing > Creative Services',0.72,'Generic marketing fallback');
+
+  if(!opts.length) push('Other > Review Required',0.55,'No strong signals');
+  opts.sort((a,b)=>b.score-a.score);
+  return {top:opts[0], all:opts.slice(0,3)};
+}
+
+/* ----------------- main flow ----------------- */
+const els = {
+  country: document.getElementById('country'),
+  estSpend: document.getElementById('estSpend'),
+  companyName: document.getElementById('companyName'),
+  desc: document.getElementById('desc'),
+  companyCode: document.getElementById('companyCode'),
+  btnCheck: document.getElementById('btnCheck'),
+  btnReset: document.getElementById('btnReset'),
+  taxo: document.getElementById('taxo'),
+  confBar: document.getElementById('confBar'),
+  confTxt: document.getElementById('confTxt'),
+  top3: document.getElementById('top3'),
+  pslList: document.getElementById('pslList'),
+  dupList: document.getElementById('dupList'),
+  flags: document.getElementById('flags'),
+  decisionText: document.getElementById('decisionText'),
+  btnProceed: document.getElementById('btnProceed'),
+  justBlock: document.getElementById('justBlock'),
+  justText: document.getElementById('justText')
+};
+
+let state = { result:null, decision:null, needsJust:false };
+
+updateCompanyCode();
+els.country.addEventListener('change', updateCompanyCode);
+
+els.btnReset.addEventListener('click', ()=>{
+  els.companyName.value=''; els.desc.value=''; els.estSpend.value='';
+  state={result:null,decision:null,needsJust:false};
+  ['taxo','confTxt','decisionText'].forEach(id=>{ els[id].textContent='—'; });
+  els.confBar.style.width='0%';
+  els.top3.innerHTML='<span class="chip">—</span>';
+  els.pslList.textContent='Run AI Check to see if PSL exists…';
+  els.dupList.textContent='Run AI Check to see potential duplicates…';
+  els.flags.innerHTML='';
+  els.btnProceed.disabled=true;
+  els.justBlock.style.display='none';
+});
+
+els.btnCheck.addEventListener('click', ()=>{
+  const name = els.companyName.value.trim();
+  const text = els.desc.value.trim();
+  if(!name || !text){ toast('Please enter company name and description'); return; }
+  const country = els.country.value;
+  const spend = parseFloat(els.estSpend.value||'0') || 0;
+  const cc = els.companyCode.textContent;
+
+  // classify
+  const cls = classify(text);
+  els.taxo.textContent = cls.top.cat;
+  els.confBar.style.width = Math.round(cls.top.score*100)+'%';
+  els.confTxt.textContent = Math.round(cls.top.score*100)+'%';
+  els.top3.innerHTML = cls.all.map(x=>`<span class="chip">${x.cat}</span>`).join(' ');
+
+  // PSL
+  const pslKey = `${cls.top.cat}|${country}`;
+  const psl = pslRegistry[pslKey]||[];
+  els.pslList.innerHTML = psl.length ? psl.map(p=>`
+    <div class="vendor">
+      <div>
+        <div class="name">${p.name}</div>
+        <div class="muted">${p.contract}</div>
+      </div>
+      <a class="btn" href="mailto:${p.contact}">Contact</a>
+    </div>`).join('') : '<span class="muted">No PSL for this category/country.</span>';
+
+  // duplicates
+  const dups = knownVendors
+     .map(v=>({name:v,score:sim(v,name)}))
+     .filter(x=>x.score>=0.5)
+     .sort((a,b)=>b.score-a.score).slice(0,3);
+  els.dupList.innerHTML = dups.length ? dups.map(d=>`
+    <div class="vendor">
+      <div><div class="name">${d.name}</div><div class="muted">similarity ${(d.score*100).toFixed(0)}%</div></div>
+      <button class="btn">Open</button>
+    </div>`).join('') : '<span class="muted">No strong duplicates.</span>';
+
+  // flags
+  const flags = [];
+  if(controlledCats.has(cls.top.cat) && !psl.length){
+    flags.push('<span class="chip bad">Off-PSL in controlled category — sourcing required</span>');
+  }
+  if(spend>=100000) flags.push('<span class="chip warn">Contract required (spend '+money(spend)+')</span>');
+  else if(spend>=50000) flags.push('<span class="chip warn">RFP / mini-bid suggested ('+money(spend)+')</span>');
+  els.flags.innerHTML = flags.join(' ') || '<span class="chip">No policy flags</span>';
+
+  // decision matrix
+  let decision = 'REVIEW', proceedLabel = 'Send to Category Owner', needsJust=false;
+  if(psl.length){
+    decision = 'USE_PSL'; proceedLabel = 'Use PSL Vendor(s)'; needsJust=false;
+  } else if(dups.length && dups[0].score>=0.85){
+    decision = 'DUPLICATE'; proceedLabel = 'Open Existing Vendor'; needsJust=false;
+  } else if(cls.top.score>=0.80){
+    decision = 'CREATE'; proceedLabel = 'Create New Vendor (to SAP)'; needsJust=false;
+  } else if(cls.top.score<0.60){
+    decision = 'CHOOSE'; proceedLabel = 'Choose & Submit for Review'; needsJust=false;
+  } else {
+    decision = 'REVIEW'; proceedLabel = 'Send to Category Owner'; needsJust=false;
+  }
+
+  els.decisionText.textContent = decision;
+  els.btnProceed.textContent = proceedLabel;
+  els.btnProceed.disabled = false;
+  els.justBlock.style.display = 'none';
+
+  state.result = {cls,psl,dups,flags,cc,spend,country,name,text};
+  state.decision = decision;
+  state.needsJust = needsJust;
+});
+
+els.btnProceed.addEventListener('click', ()=>{
+  if(!state.result){ toast('Run AI Check first'); return; }
+
+  // If PSL or Duplicate -> block create unless justification provided (exception path)
+  if(state.decision==='USE_PSL'){
+    els.justBlock.style.display='block';
+    const j = (els.justText.value||'').trim();
+    if(j.length<10){
+      toast('PSL exists. Use PSL or provide exception justification to override.');
+      return;
+    }
+    toast('Exception submitted to Category Owner');
+    return;
+  }
+  if(state.decision==='DUPLICATE'){
+    els.justBlock.style.display='block';
+    const j = (els.justText.value||'').trim();
+    if(j.length<10){
+      toast('Possible duplicate found. Open existing or justify exception.');
+      return;
+    }
+    toast('Duplicate override submitted to Category Owner');
+    return;
+  }
+  if(state.decision==='CREATE'){
+    toast('Submitted to SAP (simulated) with AI taxonomy '+state.result.cls.top.cat);
+    els.justText.value='';
+    return;
+  }
+  if(state.decision==='REVIEW' || state.decision==='CHOOSE'){
+    toast('Sent to Category Owner queue (simulated)');
+    return;
+  }
+});
+
+// init
+updateCompanyCode();
+toast('Demo ready — enter data and click AI Check');
+</script>
+</body>
+</html>
